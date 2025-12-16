@@ -1,0 +1,33 @@
+# Configuration file for Imbalance Ratio Monitor
+# This file contains non-secret configuration settings only
+# Secrets like API tokens should be placed in .env file
+
+[monitor]
+# Alert threshold for imbalance ratio alerts (0.0-1.0)
+# When the absolute value of imbalance ratio exceeds this threshold, an alert is triggered
+imbalance_threshold = 0.9
+
+# List of trading symbols to monitor
+# Each symbol will be monitored for order book imbalances
+symbols = ["BTCUSDT", "DOTUSDT", "SOLUSDT"]
+
+# Number of order book levels to analyze (5-20)
+# This determines how many bid/ask levels from Binance order book are used
+depth_limit = 10
+
+# Maximum duration in seconds for monitoring (optional, 0 or negative means unlimited)
+max_duration = 0
+
+[binance]
+# Binance WebSocket base URL
+ws_url = "wss://stream.binance.com:9443"
+
+[alerts]
+# Cooldown period in minutes to prevent spam alerts for the same symbol
+cooldown_minutes = 1
+
+# Maximum retry attempts for failed alert notifications
+max_retries = 3
+
+# Retry delay in seconds (with exponential backoff)
+retry_delay = 1.0
